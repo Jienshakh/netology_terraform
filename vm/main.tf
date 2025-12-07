@@ -50,7 +50,7 @@ data "terraform_remote_state" "storage" {
 }
 
 module "marketing-vm" {
-  source         = "git::https://github.com/jienshakh/yandex_compute_instance.git?ref=main"
+  source         = "git::https://github.com/jienshakh/yandex_compute_instance.git?ref=1fad353c98abb708c491ef22899fee4db46b717d"
   env_name       = "marketing" 
   network_id     = data.terraform_remote_state.vpc.outputs.network_id
   subnet_zones   = data.terraform_remote_state.vpc.outputs.subnet_zones
@@ -72,7 +72,7 @@ module "marketing-vm" {
 }
 
 module "analytic-vm" {
-  source         = "git::https://github.com/jienshakh/yandex_compute_instance.git?ref=main"
+  source         = "git::https://github.com/jienshakh/yandex_compute_instance.git?ref=1fad353c98abb708c491ef22899fee4db46b717d"
   env_name       = "analytics"
   network_id     = data.terraform_remote_state.vpc.outputs.network_id
   subnet_zones   = data.terraform_remote_state.vpc.outputs.subnet_zones

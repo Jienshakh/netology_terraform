@@ -2,7 +2,25 @@ terraform {
   required_providers {
     yandex = {
       source = "yandex-cloud/yandex"
+      version = "~>0.171.0"
     }
+
+    random = {
+      source  = "hashicorp/random"
+      version = "~>3.7.2"
+    }
+
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~>6.22.1"
+    }
+
+    template = {
+      source  = "hashicorp/template"
+      version = "~>2.2.0"
+    }
+
+
   }
   required_version = "~>1.12.0"
   
@@ -41,10 +59,3 @@ provider "aws" {
   skip_credentials_validation = true
   skip_requesting_account_id  = true
 }
-/*
-provider "vault" {
- address = "http://127.0.0.1:8200"
- skip_tls_verify = true
- token = "education"
-}
-*/

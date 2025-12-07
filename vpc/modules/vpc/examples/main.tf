@@ -1,5 +1,5 @@
 module "vpc-dev" {
-  source                = "./modules/vpc"
+  source                = "../../../modules/vpc"
   network_name          = "ex2-network"
   subnet_name           = "ex2-subnet"
   subnet_zone           = "ru-central1-a"

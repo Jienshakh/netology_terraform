@@ -2,7 +2,19 @@ terraform {
   required_providers {
     yandex = {
       source = "yandex-cloud/yandex"
+      version = "~>0.171.0"
     }
+   
+    random = {
+      source  = "hashicorp/random"
+      version = "~>3.7.2"    
+    }
+
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~>6.22.1"
+    }
+
   }
   required_version = "~>1.12.0"
  

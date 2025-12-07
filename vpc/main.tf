@@ -1,12 +1,3 @@
-data "terraform_remote_state" "storage" {
-  backend = "local"
-
-  config = {
-    path = "../storage/storage.tfstate"
-  }
-}
-
-
 module "vpc-prod" {
   source       = "./modules/vpc"
   env_name     = "production"
