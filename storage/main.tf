@@ -28,7 +28,7 @@ resource "random_string" "unique_id" {
 }
 
 module "s3" {
-  source = "git::https://github.com/terraform-yc-modules/terraform-yc-s3.git?ref=master"
+  source = "git::https://github.com/terraform-yc-modules/terraform-yc-s3.git?ref=e4017d77de83fe105604fa7b012bc809a77c2fa2"
 
   bucket_name = "simple-bucket-${random_string.unique_id.result}"
   max_size    = 1073741824
