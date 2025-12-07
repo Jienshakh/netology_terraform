@@ -10,6 +10,7 @@ data "terraform_remote_state" "vpc" {
 }
 */
 
+/*
 data "terraform_remote_state" "vpc" {
   backend = "local"
 
@@ -17,7 +18,36 @@ data "terraform_remote_state" "vpc" {
     path = "../vpc/network.tfstate"
   }
 }
+*/
 
+data "terraform_remote_state" "vpc" {
+  backend = "s3"
+  config = {
+    bucket  = data.terraform_remote_state.storage.outputs.bucket_name
+    key     = "network.tfstate"
+    region  = "ru-central1"
+
+    endpoints = {
+      s3 = "https://storage.yandexcloud.net"
+    }
+
+    access_key = data.terraform_remote_state.storage.outputs.access_key
+    secret_key = data.terraform_remote_state.storage.outputs.secret_key
+
+    skip_region_validation      = true
+    skip_credentials_validation = true
+    skip_requesting_account_id  = true
+    skip_s3_checksum            = true
+  }
+}
+
+data "terraform_remote_state" "storage" {
+  backend = "local"
+
+  config = {
+    path = "../storage/storage.tfstate"
+  }
+}
 
 module "marketing-vm" {
   source         = "git::https://github.com/jienshakh/yandex_compute_instance.git?ref=main"

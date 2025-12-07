@@ -6,10 +6,23 @@ terraform {
   }
   required_version = "~>1.12.0"
   
-  backend "local" {
-    path = "network.tfstate"
-  }
- 
+  backend "s3" {
+    key     = "network.tfstate"
+    region  = "ru-central1"
+    
+    # Встроенный механизм блокировок (Terraform >= 1.6)
+    # Не требует отдельной базы данных!
+    use_lockfile = true
+    
+    endpoints = {
+      s3 = "https://storage.yandexcloud.net"
+    }
+   
+    skip_region_validation      = true
+    skip_credentials_validation = true
+    skip_requesting_account_id  = true
+    skip_s3_checksum            = true
+  } 
 }
 
 provider "yandex" {

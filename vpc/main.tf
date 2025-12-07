@@ -1,3 +1,12 @@
+data "terraform_remote_state" "storage" {
+  backend = "local"
+
+  config = {
+    path = "../storage/storage.tfstate"
+  }
+}
+
+
 module "vpc-prod" {
   source       = "./modules/vpc"
   env_name     = "production"
@@ -16,23 +25,3 @@ module "vpc-dev" {
   ]
 }
 */
-### S3 bucket
-
-# To always have a unique bucket name in this example
-resource "random_string" "unique_id" {
-  length  = 8
-  upper   = false
-  lower   = true
-  numeric = true
-  special = false
-}
-
-module "s3" {
-  source = "git::https://github.com/terraform-yc-modules/terraform-yc-s3.git?ref=master"
-
-  bucket_name = "simple-bucket-${random_string.unique_id.result}"
-  max_size    = 1073741824
-  versioning  = {
-    enabled = true
-  }
-}
